@@ -884,17 +884,17 @@ Strategy</h3>
                     <div class="company-details">+1 (815) 677-5807</div>
                 </div>
                 <div class="print-header-right">
-                    <h1 class="doc-title">2025 Tax Estimate</h1>
+                    <h1 class="doc-title">2026 Tax Estimate</h1>
                     <div class="doc-meta">DATE: <span id="printDate"></span></div>
-                    <div class="doc-meta">REF: WEB-EST-2025</div>
+                    <div class="doc-meta">REF: WEB-EST-2026</div>
                 </div>
             </div>
 
             <div class="container">
                 <div style="text-align: center; margin-bottom: 2.5rem;">
-                    <h2 class="section-title">2025 Tax Estimator</h2>
+                    <h2 class="section-title">2026 Tax Estimator</h2>
                     <p style="color: #666; max-width: 600px; margin: 0 auto; font-size: 0.95rem;">
-                        Calculate your 2025 liability. We automatically apply the updated <strong>2025 Standard Deductions</strong> ($15,750 Single, $31,500 Married, $23,625 Head).
+                        Calculate your 2026 liability. We automatically apply the updated <strong>2026 Standard Deductions</strong> ($16,100 Single, $32,200 Married, $24,150 Head).
                         <em>(For planning purposes only. Contact us for precise calculations.)</em>
                     </p>
                 </div>
@@ -914,11 +914,11 @@ Strategy</h3>
 
                         <label style="display: block; margin-bottom: 0.4rem; font-weight: 600; color: #333;">Itemized Deductions ($) <span style="font-weight: 400; font-size: 0.75rem; color: #666;">(Optional)</span></label>
                         <input type="number" id="itemizedInput" placeholder="Only if higher than standard" style="width: 100%; border: 1px solid #ccc; border-radius: 6px; margin-bottom: 0.4rem;">
-                        <p id="deductionHint" style="font-size: 0.7rem; color: var(--primary-color); margin-bottom: 1.25rem; font-style: italic;">Standard Deduction applied: $15,750</p>
+                        <p id="deductionHint" style="font-size: 0.7rem; color: var(--primary-color); margin-bottom: 1.25rem; font-style: italic;">Standard Deduction applied: $16,100</p>
 
                         <label style="display: block; margin-bottom: 0.4rem; font-weight: 600; color: #333;">Number of Dependents</label>
                         <input type="number" id="dependentsInput" placeholder="0" min="0" style="width: 100%; border: 1px solid #ccc; border-radius: 6px; margin-bottom: 0.4rem;">
-                        <p style="font-size: 0.75rem; color: #666; margin-bottom: 1.5rem; font-style: italic;">*Estimates a $2,000 credit per qualifying dependent.</p>
+                        <p style="font-size: 0.75rem; color: #666; margin-bottom: 1.5rem; font-style: italic;">*Estimates a $2,200 credit per qualifying dependent.</p>
 
                         <button onclick="calculateTax()" style="width: 100%; background-color: var(--primary-color); color: white; border: none; font-weight: 600; border-radius: 6px; cursor: pointer; transition: background 0.3s;">
                             Calculate Estimate
@@ -957,7 +957,7 @@ Strategy</h3>
                         </button>
 
                         <div class="disclaimer" style="font-size: 0.7rem; color: #888; text-align: center; font-style: italic;">
-                            *This estimate applies the 2025 IRS projected brackets & updated standard deductions. Does not include state taxes. Final liability should be verified by a professional.
+                            *This estimate applies the 2026 IRS brackets & updated standard deductions. Does not include state taxes. Final liability should be verified by a professional.
                         </div>
                     </div>
                 </div>
@@ -969,7 +969,7 @@ Strategy</h3>
                 function toggleItemizedHint() {
                     const status = document.getElementById('statusInput').value;
                     const hint = document.getElementById('deductionHint');
-                    const standard = status === 'married' ? 31500 : (status === 'head' ? 23625 : 15750);
+                    const standard = status === 'married' ? 32200 : (status === 'head' ? 24150 : 16100);
                     hint.innerText = `Standard Deduction applied: $${standard.toLocaleString()}`;
                 }
 
@@ -987,9 +987,9 @@ Strategy</h3>
                     }
 
                     const standardDeductions = { 
-                        'single': 15750, 
-                        'married': 31500, 
-                        'head': 23625 
+                        'single': 16100, 
+                        'married': 32200, 
+                        'head': 24150 
                     };
                     const deductionToUse = Math.max(standardDeductions[status], itemized);
 
@@ -998,11 +998,11 @@ Strategy</h3>
 
                     let brackets = [];
                     if (status === 'single') {
-                        brackets = [{L:11925, R:0.10}, {L:48475, R:0.12}, {L:103350, R:0.22}, {L:197300, R:0.24}, {L:250525, R:0.32}, {L:626350, R:0.35}, {L:Infinity, R:0.37}];
+                        brackets = [{L:12400, R:0.10}, {L:50400, R:0.12}, {L:105700, R:0.22}, {L:201775, R:0.24}, {L:256225, R:0.32}, {L:640600, R:0.35}, {L:Infinity, R:0.37}];
                     } else if (status === 'married') {
-                        brackets = [{L:23850, R:0.10}, {L:96950, R:0.12}, {L:206700, R:0.22}, {L:394600, R:0.24}, {L:501050, R:0.32}, {L:751600, R:0.35}, {L:Infinity, R:0.37}];
+                        brackets = [{L:24800, R:0.10}, {L:100800, R:0.12}, {L:211400, R:0.22}, {L:403550, R:0.24}, {L:512450, R:0.32}, {L:768700, R:0.35}, {L:Infinity, R:0.37}];
                     } else {
-                        brackets = [{L:17000, R:0.10}, {L:64850, R:0.12}, {L:103350, R:0.22}, {L:197300, R:0.24}, {L:250525, R:0.32}, {L:626350, R:0.35}, {L:Infinity, R:0.37}];
+                        brackets = [{L:17700, R:0.10}, {L:67450, R:0.12}, {L:105700, R:0.22}, {L:201750, R:0.24}, {L:256200, R:0.32}, {L:640600, R:0.35}, {L:Infinity, R:0.37}];
                     }
 
                     let tax = 0;
@@ -1022,7 +1022,7 @@ Strategy</h3>
                     }
                     if (taxableIncome > brackets[brackets.length - 2].L) topBracket = 0.37;
 
-                    const totalDependentCredit = dependents * 2000;
+                    const totalDependentCredit = dependents * 2200;
                     tax = Math.max(0, tax - totalDependentCredit);
 
                     document.getElementById('grossIncomeDisplay').innerText = '$' + grossIncome.toLocaleString('en-US');
