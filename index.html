@@ -1170,57 +1170,52 @@ Strategy</h3>
 
     <!-- PUBLIC NEWS FEED SCRIPT FROM FIREBASE -->
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-        import { getFirestore, collection, query, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-        
-        const firebaseConfig = {
-            apiKey:            "AIzaSyAUsHaf3_npOkomivpF9fVT6xtSD0E0xFU",
-            authDomain:        "riskasfinance-4b13a.firebaseapp.com",
-            projectId:         "riskasfinance-4b13a",
-            storageBucket:     "riskasfinance-4b13a.firebasestorage.app",
-            messagingSenderId: "502736076948",
-            appId:             "1:502736076948:web:9d6bc637d4f25e8c653481",
-            measurementId:     "G-300CNKNFSL"
-        };
-        
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
+        import { db } from "./client-firebase.js";
+        import { collection, query, where, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>
+            ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
         const feed = document.getElementById('public-news-feed');
-        
+
         if (feed) {
-            const q = query(collection(db, "posts"), orderBy("createdAt", "desc"));
+            const q = query(
+                collection(db, "posts"),
+                where("dest", "in", ["home", "both"]),
+                orderBy("createdAt", "desc")
+            );
+
             onSnapshot(q, (snapshot) => {
-                let posts = [];
-                snapshot.forEach((doc) => {
-                    let data = doc.data();
-                    if (data.dest === 'home' || data.dest === 'both') {
-                        posts.push({ id: doc.id, ...data });
-                    }
-                });
-            
-                if (posts.length === 0) {
+                if (snapshot.empty) {
                     feed.innerHTML = `<p style="color: #6b7280; text-align: center; padding: 1.5rem 0; background: white; border-radius: 8px; border: 1px dashed #e5e7eb; font-size: 0.9rem;">No recent updates right now. Check back soon!</p>`;
                     return;
                 }
-            
-                feed.innerHTML = posts.map(p => `
+
+                feed.innerHTML = snapshot.docs.map(docSnap => {
+                    const p = docSnap.data();
+                    const dateStr = p.createdAt && p.createdAt.toDate ? p.createdAt.toDate().toLocaleDateString() : '';
+                    const safeUrl = /^https:\/\//.test(p.fileUrl || '') ? p.fileUrl : '';
+                    return `
                     <div style="background: white; border: 1px solid #e5e7eb; border-radius: 10px; padding: 1.5rem; margin-bottom: 1.25rem; box-shadow: 0 4px 6px rgba(0,0,0,0.02);">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; border-bottom: 1px solid #f3f4f6; padding-bottom: 0.75rem;">
                             <span style="background: var(--primary-color); color: white; padding: 3px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">
-                                ${p.category}
+                                ${esc(p.category)}
                             </span>
-                            <span style="color: #9ca3af; font-size: 0.75rem;">${p.date}</span>
+                            <span style="color: #9ca3af; font-size: 0.75rem;">${esc(dateStr)}</span>
                         </div>
-                        <h3 style="margin: 0 0 0.5rem 0; font-size: 1.1rem; color: #111;">${p.title}</h3>
-                        <p style="margin: 0 0 1.25rem 0; color: #4b5563; line-height: 1.6; font-size: 0.9rem;">${p.body}</p>
-                        ${p.fileUrl ? `<a href="${p.fileUrl}" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 6px; background: #f8fafc; color: #334155; padding: 6px 12px; border-radius: 6px; font-size: 0.8rem; text-decoration: none; border: 1px solid #e2e8f0; margin-bottom: 1rem; font-weight: 500; transition: background 0.2s;" onmouseover="this.style.background='#e2e8f0'" onmouseout="this.style.background='#f8fafc'"><i data-feather="paperclip" style="width:12px;height:12px;"></i> View Attached Document</a>` : ''}
+                        <h3 style="margin: 0 0 0.5rem 0; font-size: 1.1rem; color: #111;">${esc(p.title)}</h3>
+                        <p style="margin: 0 0 1.25rem 0; color: #4b5563; line-height: 1.6; font-size: 0.9rem; white-space: pre-wrap;">${esc(p.body)}</p>
+                        ${safeUrl ? `<a href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 6px; background: #f8fafc; color: #334155; padding: 6px 12px; border-radius: 6px; font-size: 0.8rem; text-decoration: none; border: 1px solid #e2e8f0; margin-bottom: 1rem; font-weight: 500; transition: background 0.2s;" onmouseover="this.style.background='#e2e8f0'" onmouseout="this.style.background='#f8fafc'"><i data-feather="paperclip" style="width:12px;height:12px;"></i> View Attached Document</a>` : ''}
                         <div style="font-size: 0.75rem; color: #9ca3af;">
-                            Posted by <strong>${p.author}</strong>
+                            Posted by <strong>Riska's Finance</strong>
                         </div>
-                    </div>
-                `).join('');
-                
+                    </div>`;
+                }).join('');
+
                 if (typeof feather !== 'undefined') { feather.replace(); }
+            }, (err) => {
+                console.error("News feed error:", err);
+                feed.innerHTML = `<p style="color: #6b7280; font-size: 0.9rem;">Updates are unavailable right now.</p>`;
             });
         }
     </script>
