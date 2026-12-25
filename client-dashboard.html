@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7S3WPM2ECG"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7S3WPM2ECG');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Client Dashboard | Riska's Finance</title>
+    <meta name="description" content="Your Riska's Finance client dashboard." />
+    <meta name="robots" content="noindex">
+    <link rel="icon" type="image/png" href="attached_assets/Capture1.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #FF6B35;
+            --dark-bg: #111827;
+            --light-bg: #F4F5F8;
+            --text-dark: #1A1A1A;
+            --text-gray: #6B7280;
+            --white: #FFFFFF;
+            --border-color: #E5E7EB;
+            --error-color: #B42318;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', sans-serif; color: var(--text-dark); background-color: var(--light-bg); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+        a { text-decoration: none; }
+        .container { max-width: 1050px; margin: 0 auto; padding: 0 20px; }
+
+        /* NAV */
+        .header { background: var(--white); padding: 10px 0; border-bottom: 1px solid var(--border-color); position: sticky; top: 0; z-index: 1000; }
+        .nav { display: flex; justify-content: space-between; align-items: center; max-width: 1150px; margin: 0 auto; padding: 0 20px; position: relative; }
+        .nav-brand { display: flex; align-items: center; gap: 10px; font-size: 1.25rem; font-weight: 800; color: var(--primary-color); letter-spacing: -0.5px; }
+        .brand-logo { height: 24px; }
+        .mobile-menu-btn { display: none; background: transparent; border: none; color: var(--text-dark); cursor: pointer; padding: 5px; }
+        .nav-menu { display: flex; list-style: none; gap: 24px; align-items: center; }
+        .nav-item { position: relative; }
+        .nav-link { color: var(--text-dark); font-weight: 500; font-size: 0.85rem; transition: color 0.2s; cursor: pointer; }
+        .nav-link:hover, .nav-link.active { color: var(--primary-color); }
+        .dropdown-menu { position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(10px); background: var(--white); border: 1px solid var(--border-color); border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); list-style: none; padding: 8px 0; min-width: 180px; opacity: 0; visibility: hidden; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); z-index: 100; }
+        .nav-dropdown:hover .dropdown-menu, .nav-dropdown:focus-within .dropdown-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(8px); }
+        .dropdown-menu li a { display: block; padding: 8px 20px; color: var(--text-dark); font-size: 0.85rem; font-weight: 500; transition: background 0.2s, color 0.2s; }
+        .dropdown-menu li a:hover { background: var(--light-bg); color: var(--primary-color); }
+
+        /* HERO */
+        .page-hero { background: linear-gradient(135deg, rgba(17,24,39,0.8) 0%, rgba(17,24,39,0.4) 100%), url('attached_assets/backround.png') no-repeat center center/cover; background-color: var(--dark-bg); padding: 80px 20px; text-align: center; }
+        .page-hero h1 { font-size: 2.8rem; color: var(--white); margin-bottom: 10px; letter-spacing: -1px; text-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+        .page-hero p { color: var(--primary-color); font-size: 1.1rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* LAYOUT */
+        .signup-layout { display: grid; grid-template-columns: 290px 1fr; gap: 40px; padding: 4rem 0; align-items: start; }
+        .signup-sidebar { position: sticky; top: 80px; background: var(--white); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
+        .signup-sidebar h3 { font-size: 1.05rem; margin-bottom: 1rem; }
+        .sidebar-contact { border-top: 1px solid var(--border-color); padding-top: 1.1rem; font-size: 0.85rem; color: var(--text-gray); line-height: 1.7; }
+        .sidebar-contact a { color: var(--primary-color); font-weight: 600; }
+        .sidebar-contact a:hover { text-decoration: underline; }
+        .content-col { display: grid; gap: 24px; min-width: 0; }
+
+        /* FORM / MODALS */
+        .field-label { display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 6px; }
+        input[type="text"], input[type="email"], select { width: 100%; font: inherit; font-size: 0.95rem; color: var(--text-dark); background: var(--white); border: 1px solid #D1D5DB; border-radius: 8px; padding: 11px 13px; min-height: 46px; }
+        input:focus, select:focus { outline: 3px solid rgba(255,107,53,0.3); border-color: var(--primary-color); }
+
+        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(17, 24, 39, 0.75); z-index: 9999; align-items: center; justify-content: center; padding: 20px; }
+        .modal-overlay.visible { display: flex; animation: fadeIn 0.2s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .modal-box { background: var(--white); border-radius: 16px; padding: 2.5rem; width: 100%; max-width: 500px; box-shadow: 0 25px 50px rgba(0,0,0,0.25); max-height: 90vh; overflow-y: auto; }
+        .modal-box h2 { font-size: 1.6rem; font-weight: 700; color: var(--text-dark); margin-bottom: 0.5rem; }
+        .modal-box p { font-size: 0.9rem; color: var(--text-gray); margin-bottom: 1.5rem; line-height: 1.5; }
+
+        @media (max-width: 1024px) {
+            .mobile-menu-btn { display: block; }
+            .nav-menu { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: var(--white); flex-direction: column; padding: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); border-top: 1px solid var(--border-color); align-items: flex-start; z-index: 1001; }
+            .nav-menu.active { display: flex; }
+            .dropdown-menu { position: static; transform: none !important; box-shadow: none; opacity: 1; visibility: visible; display: none; padding-left: 15px; margin-top: 10px; border: none; }
+            .nav-dropdown:hover .dropdown-menu, .nav-dropdown:focus-within .dropdown-menu { display: block; }
+        }
+        @media (max-width: 768px) {
+            .page-hero h1 { font-size: 2.2rem; }
+            .signup-layout { grid-template-columns: 1fr; gap: 20px; }
+            .signup-sidebar { position: static; margin-bottom: 1rem; }
+            input[type="text"], input[type="email"], select { font-size: 16px; }
+        }
+
+        /* DASHBOARD */
+        .dash-hero { padding: 56px 20px; }
+        .dash-hero h1 { font-size: 2.2rem; }
+        .acct-list { list-style: none; display: grid; gap: 8px; margin-bottom: 1.5rem; }
+        .acct-btn { width: 100%; text-align: left; font: inherit; background: var(--white); border: 1px solid var(--border-color); border-radius: 8px; padding: 10px 12px; cursor: pointer; transition: border-color 0.2s, background 0.2s; }
+        .acct-btn:hover { border-color: #C5CBD3; }
+        .acct-btn[aria-pressed="true"] { border-color: var(--primary-color); background: #FFF6F1; }
+        .acct-btn strong { display: block; font-size: 0.92rem; }
+        .acct-btn span { font-size: 0.8rem; color: var(--text-gray); }
+        .side-links { border-top: 1px solid var(--border-color); padding-top: 1rem; margin-bottom: 1.1rem; display: grid; gap: 8px; font-size: 0.9rem; }
+        .side-links a { color: var(--primary-color); font-weight: 600; }
+        .acct-card { background: var(--white); border: 1px solid var(--border-color); border-left: 4px solid var(--primary-color); border-radius: 12px; padding: 1.75rem 2rem; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
+        .acct-card h2 { font-size: 1.6rem; margin-bottom: 4px; }
+        .acct-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px 20px; margin-top: 1.1rem; padding-top: 1.1rem; border-top: 2px solid var(--light-bg); }
+        .acct-meta dt { font-size: 0.78rem; color: var(--text-gray); font-weight: 600; }
+        .acct-meta dd { font-size: 0.95rem; font-weight: 600; }
+        .badge { display: inline-block; font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 50px; background: var(--light-bg); color: var(--text-dark); }
+        .badge.warn { background: #FEF3C7; color: #92400E; }
+        .badge.bad { background: #FEE2E2; color: var(--error-color); }
+        .badge.ok { background: #DCFCE7; color: #146C43; }
+        .panel { background: var(--white); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem 2.25rem; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
+        .panel.green { border-top: 4px solid #16A34A; }
+        .panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 2px solid var(--light-bg); }
+        .panel-head h2 { font-size: 1.35rem; }
+        .panel-head .count { color: var(--text-gray); font-size: 0.88rem; font-weight: 600; }
+        .rows { list-style: none; }
+        .row-item { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--border-color); }
+        .row-item:last-child { border-bottom: 0; padding-bottom: 0; }
+        .row-title { font-weight: 600; font-size: 0.95rem; }
+        .row-sub { font-size: 0.85rem; color: var(--text-gray); }
+        .row-action { display: inline-block; font-weight: 700; font-size: 0.85rem; color: var(--white); background: var(--primary-color); padding: 8px 16px; border-radius: 50px; transition: background 0.2s; cursor: pointer; border: none; }
+        .row-action:hover { background: #E85A24; }
+        .row-action.green { background: #16A34A; }
+        .row-action.green:hover { background: #15803D; }
+        .empty { color: var(--text-gray); font-size: 0.92rem; padding: 6px 0; }
+        .timeline { list-style: none; }
+        .timeline li { position: relative; padding: 0 0 18px 28px; font-size: 0.92rem; }
+        .timeline li::before { content: ""; position: absolute; left: 0; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: var(--primary-color); }
+        .timeline li:not(:last-child)::after { content: ""; position: absolute; left: 4px; top: 20px; bottom: 0; width: 2px; background: var(--border-color); }
+        .timeline time { display: block; font-size: 0.8rem; color: var(--text-gray); }
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        .two-col > * { min-width: 0; }
+        @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+        @media (max-width: 768px) { .panel, .acct-card { padding: 1.5rem 1.25rem; } .dash-hero h1 { font-size: 1.9rem; } }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <a class="nav-brand" href="index.html">
+                <img src="attached_assets/Capture1.png" alt="Riska's Finance Logo" class="brand-logo">
+                <span>Riska's Finance</span>
+            </a>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+                <i data-feather="menu" style="width: 24px; height: 24px;"></i>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="about.html" class="nav-link">About Us</a></li>
+                <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                <li class="nav-item"><a href="insights.html" class="nav-link">insights</a></li>
+                <li class="nav-item"><a href="tax-filing.html" class="nav-link">File Taxes</a></li>
+                <li class="nav-item nav-dropdown">
+                    <a class="nav-link" href="#" onclick="return false" aria-haspopup="true">Products ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="https://get.riskasfinance.com" target="_blank" rel="noopener noreferrer">ClearPay Software</a></li>
+                        <li><a href="fixedassets.html" target="_blank" rel="noopener noreferrer">Riska's Fixed Assets</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item"><a href="#" id="signOutLink" class="nav-link" style="color: var(--primary-color); font-weight: 700;">Sign out</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-hero dash-hero">
+            <div class="container">
+                <h1 id="welcome">Client Dashboard</h1>
+                <p>Your account at a glance</p>
+            </div>
+        </section>
+
+        <section class="container">
+            <div class="signup-layout">
+                <aside class="signup-sidebar">
+                    <h3>Your accounts</h3>
+                    <ul class="acct-list" id="acctList"></ul>
+                    <div class="side-links">
+                        <a href="https://www.dropbox.com/request/DJ1llMlQHMkZ5bhpGaJz" target="_blank" rel="noopener noreferrer">Upload documents</a>
+                        <a href="contact.html">Contact your preparer</a>
+                    </div>
+                    <div class="sidebar-contact">
+                        Need help?<br>
+                        Call <a href="tel:+18156775807">(815) 677-5807</a> or <a href="tel:+18154401394">(815) 440-1394</a><br>
+                        or email <a href="mailto:admin@riskasfinance.com">admin@riskasfinance.com</a>
+                    </div>
+                </aside>
+
+                <div class="content-col">
+                    <div class="acct-card" id="acctCard" aria-live="polite"></div>
+
+                    <div class="panel green" id="requestsPanel">
+                        <div class="panel-head"><h2>Outstanding requests</h2><span class="count" id="reqCount"></span></div>
+                        <ul class="rows" id="requests"></ul>
+                    </div>
+
+                    <div class="panel" id="signPanel">
+                        <div class="panel-head"><h2>Pending signatures</h2><span class="count" id="signCount"></span></div>
+                        <ul class="rows" id="signatures"></ul>
+                    </div>
+
+                    <div class="two-col" id="lowerPanels">
+                        <div class="panel">
+                            <div class="panel-head"><h2>Upcoming deadlines</h2></div>
+                            <ul class="rows" id="deadlines"></ul>
+                        </div>
+                        <div class="panel">
+                            <div class="panel-head"><h2>Recent activity</h2></div>
+                            <ul class="timeline" id="activity"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ONBOARDING MODAL FOR NEW CLIENTS -->
+    <div id="onboarding-modal" class="modal-overlay">
+        <div class="modal-box">
+            <h2>Welcome to Riska's Finance!</h2>
+            <p>Please provide your detailed business or tax profile information below.</p>
+            <form id="onboarding-form">
+                <div style="margin-bottom: 1rem;">
+                    <label class="field-label">Business or Account Name</label>
+                    <input type="text" id="onb-name" class="form-input" required placeholder="e.g. Acme LLC or John Doe">
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label class="field-label">Account Type</label>
+                    <select id="onb-type" class="form-input">
+                        <option value="Business">Business</option>
+                        <option value="Individual">Individual</option>
+                    </select>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label class="field-label">Tax Entity / Structure</label>
+                    <select id="onb-entity" class="form-input">
+                        <option value="LLC">LLC</option>
+                        <option value="S-Corporation">S-Corporation</option>
+                        <option value="C-Corporation">C-Corporation</option>
+                        <option value="Partnership">Partnership</option>
+                        <option value="Sole Proprietorship">Sole Proprietorship</option>
+                        <option value="Form 1040">Form 1040 (Individual)</option>
+                    </select>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label class="field-label">Phone Number</label>
+                    <input type="text" id="onb-phone" class="form-input" placeholder="(815) 555-0199">
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label class="field-label">Business Address</label>
+                    <input type="text" id="onb-address" class="form-input" placeholder="614 Crawford Ave, Dixon, IL">
+                </div>
+                <div style="margin-bottom: 1.5rem;">
+                    <label class="field-label">Tax Year</label>
+                    <input type="text" id="onb-year" class="form-input" value="2026">
+                </div>
+                <button type="submit" class="row-action green" style="width: 100%; text-align: center; padding: 12px; font-size: 1rem;">Complete Setup</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- EDIT PROFILE MODAL -->
+    <div id="edit-modal" class="modal-overlay">
+        <div class="modal-box">
+            <h2>Edit Profile & Account Info</h2>
+            <p>Update your business or tax profile details below.</p>
+            <form id="edit-form">
+                <div style="margin-bottom: 1rem;">
+                    <label class="field-label">Business or Account Name</label>
+                    <input type="text" id="edit-name" class="form-input" required>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label class="field-label">Account Type</label>
+                    <select id="edit-type" class="form-input">
+                        <option value="Business">Business</option>
+                        <option value="Individual">Individual</option>
+                    </select>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label class="field-label">Tax Entity / Structure</label>
+                    <select id="edit-entity" class="form-input">
+                        <option value="LLC">LLC</option>
+                        <option value="S-Corporation">S-Corporation</option>
+                        <option value="C-Corporation">C-Corporation</option>
+                        <option value="Partnership">Partnership</option>
+                        <option value="Sole Proprietorship">Sole Proprietorship</option>
+                        <option value="Form 1040">Form 1040 (Individual)</option>
+                    </select>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label class="field-label">Phone Number</label>
+                    <input type="text" id="edit-phone" class="form-input" placeholder="(815) 555-0199">
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label class="field-label">Business Address</label>
+                    <input type="text" id="edit-address" class="form-input" placeholder="614 Crawford Ave, Dixon, IL">
+                </div>
+                <div style="margin-bottom: 1.5rem;">
+                    <label class="field-label">Tax Year</label>
+                    <input type="text" id="edit-year" class="form-input">
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <button type="button" class="row-action" style="background:#6B7280; flex:1; text-align:center; padding:10px;" onclick="closeEditModal()">Cancel</button>
+                    <button type="submit" class="row-action green" style="flex:1; text-align:center; padding:10px;">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer" style="padding: 4rem 0 2.5rem; background: var(--white); border-top: 1px solid var(--border-color);">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 30px; margin-bottom: 40px;">
+                <div>
+                    <h4 style="font-weight: 700; margin-bottom: 16px; font-size: 0.9rem;">Company</h4>
+                    <ul style="list-style: none; line-height: 2.2; font-size: 0.8rem; color: var(--text-gray);">
+                        <li><a href="about.html" style="color: inherit;">About Us</a></li>
+                        <li><a href="contact.html" style="color: inherit;">Contact Us</a></li>
+                        <li><a href="signin.html" style="color: inherit;">Sign In</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="font-weight: 700; margin-bottom: 16px; font-size: 0.9rem;">For Individuals</h4>
+                    <ul style="list-style: none; line-height: 2.2; font-size: 0.8rem; color: var(--text-gray);">
+                        <li><a href="tax-filing.html" style="color: inherit;">Tax Preparation</a></li>
+                        <li><a href="https://calendly.com/riskas-finances/30min" target="_blank" rel="noopener noreferrer" style="color: inherit;">Tax Consulting</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="font-weight: 700; margin-bottom: 16px; font-size: 0.9rem;">For Business</h4>
+                    <ul style="list-style: none; line-height: 2.2; font-size: 0.8rem; color: var(--text-gray);">
+                        <li><a href="accounting.html" style="color: inherit;">Accounting</a></li>
+                        <li><a href="fixedassets.html" style="color: inherit;">Riska's Fixed Assets</a></li>
+                        <li><a href="https://get.riskasfinance.com/" target="_blank" rel="noopener noreferrer" style="color: inherit;">ClearPay Software</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="font-weight: 700; margin-bottom: 16px; font-size: 0.9rem;">Contact</h4>
+                    <ul style="list-style: none; line-height: 2; font-size: 0.8rem; color: var(--text-gray);">
+                        <li>614 Crawford Ave</li>
+                        <li>Dixon IL, 61021</li>
+                        <li style="margin-top: 8px;"><strong><a href="tel:+18156775807" style="color: inherit;">+1 (815) 677-5807</a> / <a href="tel:+18154401394" style="color: inherit;">(815) 440-1394</a></strong></li>
+                        <li>admin@riskasfinance.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div style="border-top: 1px solid #D1D5DB; padding-top: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 0.75rem; color: var(--text-gray);">
+                <div>
+                    <span style="font-weight: 800; color: var(--primary-color); font-size: 1rem; margin-right: 16px;">Riska's Finance</span>
+                    © 2026 Riska's Finance LLC. All rights reserved.
+                </div>
+                <div style="display: flex; gap: 16px;">
+                    <a href="legal.html#terms" style="color: inherit;">Legal</a>
+                    <a href="legal.html#privacy" style="color: inherit;">Privacy</a>
+                    <a href="legal.html#security" style="color: inherit;">Security</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="riska-bubble-tooltip" style="position:fixed; bottom:78px; right:20px; background:#fff; color:#1a0a00; font-size:12px; font-family:'Inter',sans-serif; font-weight:600; padding:6px 12px; border-radius:20px; box-shadow:0 2px 10px rgba(0,0,0,0.2); white-space:nowrap; z-index:9999; display:none; pointer-events:none;">Ask Riska AI ✦</div>
+    <button onclick="window.open('https://ai.riskasfinance.com','_blank')"
+        onmouseenter="document.getElementById('riska-bubble-tooltip').style.display='block'"
+        onmouseleave="document.getElementById('riska-bubble-tooltip').style.display='none'"
+        aria-label="Open Riska AI"
+        style="position:fixed; bottom:20px; right:20px; width:48px; height:48px; border-radius:50%; background:var(--primary-color); border:none; cursor:pointer; z-index:9999; box-shadow:0 4px 16px rgba(255,107,53,0.45); display:flex; align-items:center; justify-content:center;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+    </button>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/feather-icons/4.28.0/feather.min.js"></script>
+    <script type="module">
+        import { auth, db } from "./client-firebase.js";
+        import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { collection, query, where, getDocs, addDoc, updateDoc, doc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        if (typeof feather !== 'undefined') feather.replace();
+
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+        mobileMenuBtn.addEventListener('click', (e) => {
+            const open = navMenu.classList.toggle('active');
+            mobileMenuBtn.setAttribute('aria-expanded', open);
+            e.stopPropagation();
+        });
+        document.addEventListener('click', (e) => {
+            if (navMenu.classList.contains('active') && !navMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) navMenu.classList.remove('active');
+        });
+
+        document.getElementById("signOutLink").addEventListener("click", async (e) => {
+            e.preventDefault();
+            await signOut(auth);
+            window.location.href = "signin.html";
+        });
+
+        const rows = snap => snap.docs.map(x => ({ id: x.id, ...x.data() }));
+
+        // Properly exposed on window for inline HTML onclick handlers
+        window.currentActiveAccount = null;
+
+        function showOnboardingModal(user, email) {
+            return new Promise((resolve) => {
+                const modal = document.getElementById("onboarding-modal");
+                modal.classList.add("visible");
+                document.getElementById("onb-name").value = user.displayName || email.split("@")[0];
+
+                const form = document.getElementById("onboarding-form");
+                const newForm = form.cloneNode(true);
+                form.parentNode.replaceChild(newForm, form);
+
+                document.getElementById("onboarding-form").addEventListener("submit", async (e) => {
+                    e.preventDefault();
+                    const name = document.getElementById("onb-name").value.trim();
+                    const type = document.getElementById("onb-type").value;
+                    const entity = document.getElementById("onb-entity").value;
+                    const phone = document.getElementById("onb-phone").value.trim();
+                    const address = document.getElementById("onb-address").value.trim();
+                    const taxYear = document.getElementById("onb-year").value.trim() || "2026";
+
+                    try {
+                        await addDoc(collection(db, "accounts"), {
+                            name: name,
+                            type: type,
+                            entity: entity,
+                            phone: phone,
+                            address: address,
+                            taxYear: taxYear,
+                            status: "Client",
+                            preparer: "Riska's Finance",
+                            memberEmails: [email]
+                        });
+
+                        await fetch("https://formspree.io/f/xvgvwydp", {
+                            method: "POST",
+                            headers: {
+                                "Accept": "application/json",
+                                "Content-Type": "application/json"
+                            },
+                            body: JSON.stringify({
+                                _subject: `New Client Portal Signup: ${name}`,
+                                business_or_account_name: name,
+                                email: email,
+                                account_type: type,
+                                entity_type: entity,
+                                phone: phone || "Not provided",
+                                address: address || "Not provided",
+                                tax_year: taxYear
+                            })
+                        }).catch(err => console.log("Formspree notification error:", err));
+
+                        modal.classList.remove("visible");
+                        resolve();
+                    } catch (err) {
+                        alert("Error saving account: " + err.message);
+                    }
+                });
+            });
+        }
+
+        window.openEditModal = function() {
+            const acc = window.currentActiveAccount;
+            if (!acc) return;
+            document.getElementById("edit-name").value = acc.name || "";
+            document.getElementById("edit-type").value = acc.type || "Business";
+            document.getElementById("edit-entity").value = acc.entity || "LLC";
+            document.getElementById("edit-phone").value = acc.phone || "";
+            document.getElementById("edit-address").value = acc.address || "";
+            document.getElementById("edit-year").value = acc.taxYear || "2026";
+            document.getElementById("edit-modal").classList.add("visible");
+        };
+
+        window.closeEditModal = function() {
+            document.getElementById("edit-modal").classList.remove("visible");
+        };
+
+        document.getElementById("edit-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            if (!window.currentActiveAccount) return;
+
+            const updatedData = {
+                name: document.getElementById("edit-name").value.trim(),
+                type: document.getElementById("edit-type").value,
+                entity: document.getElementById("edit-entity").value,
+                phone: document.getElementById("edit-phone").value.trim(),
+                address: document.getElementById("edit-address").value.trim(),
+                taxYear: document.getElementById("edit-year").value.trim()
+            };
+
+            try {
+                await updateDoc(doc(db, "accounts", window.currentActiveAccount.id), updatedData);
+                closeEditModal();
+                window.location.reload();
+            } catch (err) {
+                alert("Error updating profile: " + err.message);
+            }
+        });
+
+        async function loadClientDashboard(user) {
+            const email = user.email.toLowerCase();
+            const accountsQuery = query(collection(db, "accounts"), where("memberEmails", "array-contains", email));
+            const accountsSnap = await getDocs(accountsQuery);
+
+            let accounts = rows(accountsSnap);
+            if (accounts.length === 0) {
+                await showOnboardingModal(user, email);
+                const retrySnap = await getDocs(accountsQuery);
+                accounts = rows(retrySnap);
+            }
+
+            if (accounts.length === 0) return;
+
+            const acctListEl = document.getElementById("acctList");
+            acctListEl.innerHTML = accounts.map((acc, i) => `
+                <li>
+                    <button class="acct-btn" data-id="${acc.id}" aria-pressed="${i === 0}">
+                        <strong>${escapeHtml(acc.name)}</strong>
+                        <span>${escapeHtml(acc.type || 'Account')} (${escapeHtml(acc.entity || 'N/A')})</span>
+                    </button>
+                </li>
+            `).join('');
+
+            let activeAcc = accounts[0];
+            window.currentActiveAccount = activeAcc;
+            renderAccountData(activeAcc);
+
+            acctListEl.querySelectorAll('.acct-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    acctListEl.querySelectorAll('.acct-btn').forEach(b => b.setAttribute('aria-pressed', 'false'));
+                    btn.setAttribute('aria-pressed', 'true');
+                    const accId = btn.getAttribute('data-id');
+                    activeAcc = accounts.find(a => a.id === accId);
+                    window.currentActiveAccount = activeAcc;
+                    renderAccountData(activeAcc);
+                });
+            });
+        }
+
+        async function renderAccountData(acc) {
+            document.getElementById("welcome").textContent = `Welcome, ${acc.name}`;
+
+            const acctCard = document.getElementById("acctCard");
+            acctCard.innerHTML = `
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 15px;">
+                    <div>
+                        <h2>${escapeHtml(acc.name)}</h2>
+                        <p style="color: var(--text-gray); font-size: 0.9rem;">Account ID: ${acc.id}</p>
+                    </div>
+                    <button class="row-action" onclick="openEditModal()">Edit Profile</button>
+                </div>
+                <dl class="acct-meta">
+                    <div><dt>ACCOUNT TYPE</dt><dd>${escapeHtml(acc.type || 'N/A')}</dd></div>
+                    <div><dt>TAX ENTITY</dt><dd>${escapeHtml(acc.entity || 'N/A')}</dd></div>
+                    <div><dt>TAX YEAR</dt><dd>${escapeHtml(acc.taxYear || '2026')}</dd></div>
+                    <div><dt>STATUS</dt><dd><span class="badge ok">${escapeHtml(acc.status || 'Active')}</span></dd></div>
+                    <div><dt>PHONE</dt><dd>${escapeHtml(acc.phone || 'Not provided')}</dd></div>
+                    <div><dt>ADDRESS</dt><dd>${escapeHtml(acc.address || 'Not provided')}</dd></div>
+                </dl>
+            `;
+
+            // Load subcollections: requests, signatures, activity
+            const accRef = doc(db, "accounts", acc.id);
+            
+            // Requests
+            const reqSnap = await getDocs(collection(accRef, "requests"));
+            const requests = rows(reqSnap);
+            const reqCount = document.getElementById("reqCount");
+            const reqList = document.getElementById("requests");
+            reqCount.textContent = requests.length ? `${requests.length} open` : "All clear";
+            
+            if (requests.length === 0) {
+                reqList.innerHTML = `<li class="empty">No outstanding requests at this time.</li>`;
+            } else {
+                reqList.innerHTML = requests.map(r => `
+                    <li class="row-item">
+                        <div>
+                            <div class="row-title">${escapeHtml(r.title)}</div>
+                            <div class="row-sub">Due: ${escapeHtml(r.due || 'N/A')} ${r.note ? '— ' + escapeHtml(r.note) : ''}</div>
+                        </div>
+                        <a href="https://www.dropbox.com/request/DJ1llMlQHMkZ5bhpGaJz" target="_blank" rel="noopener noreferrer" class="row-action">Upload File</a>
+                    </li>
+                `).join('');
+            }
+
+            // Signatures
+            const sigSnap = await getDocs(collection(accRef, "signatures"));
+            const signatures = rows(sigSnap);
+            const signCount = document.getElementById("signCount");
+            const signList = document.getElementById("signatures");
+            signCount.textContent = signatures.length ? `${signatures.length} pending` : "None pending";
+
+            if (signatures.length === 0) {
+                signList.innerHTML = `<li class="empty">No documents awaiting signature.</li>`;
+            } else {
+                signList.innerHTML = signatures.map(s => `
+                    <li class="row-item">
+                        <div>
+                            <div class="row-title">${escapeHtml(s.title)}</div>
+                            <div class="row-sub">Status: ${escapeHtml(s.status || 'pending')}</div>
+                        </div>
+                        <button class="row-action green">Sign Now</button>
+                    </li>
+                `).join('');
+            }
+
+            // Deadlines
+            const calSnap = await getDocs(collection(db, "calendar"));
+            const deadlines = rows(calSnap);
+            const dlList = document.getElementById("deadlines");
+            if (deadlines.length === 0) {
+                dlList.innerHTML = `<li class="empty">No upcoming deadlines.</li>`;
+            } else {
+                dlList.innerHTML = deadlines.slice(0, 5).map(d => `
+                    <li class="row-item">
+                        <div>
+                            <div class="row-title">${escapeHtml(d.description)}</div>
+                            <div class="row-sub">Date: ${escapeHtml(d.date)}</div>
+                        </div>
+                    </li>
+                `).join('');
+            }
+
+            // Activity Log
+            const actSnap = await getDocs(collection(accRef, "activity"));
+            const activity = rows(actSnap);
+            const actList = document.getElementById("activity");
+            if (activity.length === 0) {
+                actList.innerHTML = `<li class="empty">No recent activity.</li>`;
+            } else {
+                actList.innerHTML = activity.map(a => `
+                    <li>
+                        <time>${escapeHtml(a.at ? new Date(a.at).toLocaleDateString() : '')}</time>
+                        ${escapeHtml(a.text || a.description || 'Activity recorded')}
+                    </li>
+                `).join('');
+            }
+
+            if (typeof feather !== 'undefined') feather.replace();
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+        }
+
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                await loadClientDashboard(user);
+            } else {
+                window.location.href = "signin.html";
+            }
+        });
+    </script>
+</body>
+</html>
