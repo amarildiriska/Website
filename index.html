@@ -431,6 +431,11 @@
         .main-service-card .service-icon img { max-height: 70px; width: auto; border-radius: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
         .service-description { color: var(--text-gray); font-size: 0.9rem; }
 
+        .services .container { max-width: 1200px; }
+        .main-service-card { display: flex; flex-direction: column; align-items: center; }
+        .main-service-card .btn-primary { white-space: nowrap; margin-top: auto !important; }
+        .main-service-card .service-description { margin-bottom: 20px; }
+
         /* --- TECHNOLOGY SECTION --- */
         .technology { padding: 4rem 0; background: var(--white); border-top: 1px solid var(--border-color); }
         .tech-card { padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
@@ -733,7 +738,7 @@
             <div class="container">
                 <h2 class="section-title">Our Services</h2>
                 
-                <div class="services-grid">
+                <div class="services-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
                     <article class="service-card main-service-card">
                         <div class="service-icon">
                             <img src="attached_assets/book.png" alt="Accounting and Bookkeeping">
@@ -773,6 +778,20 @@ Strategy</h3>
                             We take the stress out of tax season with our comprehensive Tax Planning and Tax Preparation services. We work year-round to strategically minimize your tax liability and ensure you're fully prepared when it's time to file. Let us handle the complexities of the tax code so you can focus on what you do best.
                         </p>
                         <a href="tax-filing.html" class="btn-primary" style="margin-top: 20px;">
+                            Get Started
+                            <i data-feather="arrow-right" style="width: 16px; height: 16px;"></i>
+                        </a>
+                    </article>
+
+                    <article class="service-card main-service-card">
+                        <div class="service-icon">
+                            <img src="attached_assets/aic.PNG" alt="Accounting System Implementation">
+                        </div>
+                        <h3 class="service-title">Accounting System Implementation</h3>
+                        <p class="service-description">
+                            Build a financial system that grows with your business. We design your accounting structure and workflows, migrate your data, connect your tools, and train your team through go-live, so you have accurate, timely numbers for every decision.
+                        </p>
+                        <a href="implementation.html" class="btn-primary" style="margin-top: 20px;">
                             Get Started
                             <i data-feather="arrow-right" style="width: 16px; height: 16px;"></i>
                         </a>
